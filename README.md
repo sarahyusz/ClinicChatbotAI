@@ -7,7 +7,7 @@ A web-based AI clinic assistant built for the Vista Medical Group technical asse
 ## Live Links & Deliverables
 - Live Chatbot Web App: `https://script.google.com/macros/s/AKfycbxqtows2Ur4S664aAanzwdXCTVafXN7yT8SzlBzxQOihsBwacnHu1yt4qEZR5Zw9NcSNw/exec` 
 - Google Sheet (Viewer Access): `https://docs.google.com/spreadsheets/d/1VM-I8oklsyzNlcfgkQG03SoxsS8W7Z40Zr-_w-E2MIE/edit?usp=sharing`
-- Demo Video (≤ 3 min): `tbc`
+- Demo Video (≤ 3 min): `https://youtu.be/PEH1PE57-Pk?si=603pORY1wr_YCLrf`
 - Source Code: Included in this repository (`Code.gs`, `index.html`, `README.md`) & `https://script.google.com/macros/library/d/1NjZVIY-SSQwcWRP4CgB2fvIfyRzApiWnyizDjgH9G4ML_3l8apisU6Fu/3`
 
 > Privacy & Security Notice: All data used in this project is strictly fictional. No API keys are hardcoded in the source code. The Gemini API key is stored securely in Google Apps Script Script Properties (`GEMINI_API_KEY`).
