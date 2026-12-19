@@ -43,7 +43,7 @@ A web-based AI clinic assistant built for the Vista Medical Group technical asse
 - **Gemini API (`gemini-3.8-flash`):**
   - Free-tier friendly via Google AI Studio (no credit card required for assessment/testing).
   - Strong instruction-following for strict FAQ grounding, source citations, Bahasa Melayu conversational nuance, structured JSON output, and medical refusal guardrails.
-  - Low temperature (`0.15`) reduces hallucination and keeps responses consistent with the Sheet data.
+  - Low temperature (`0.1`) reduces hallucination and keeps responses consistent with the Sheet data.
 
 ---
 
@@ -70,7 +70,7 @@ A web-based AI clinic assistant built for the Vista Medical Group technical asse
 - Structured JSON Validation: Forces Gemini to return a strict JSON object (`reply`, `ready_to_save`, `booking`), preventing incomplete appointments from being written to the sheet.
 - API Error Handling: Gracefully handles `429` (rate limit) and `503`/5xx server errors using user-friendly messages instead of crashing the UI.
 - Zero Hardcoded Secrets: API key isolated in Apps Script `Script Properties` and verified absent from GitHub.
-- Guardrails: 
+- Guardrails: Only answers using FAQ, not allowed to do its own diagnosis on users
 ---
 
 ## 5. Masalah buat masa sekarang (Current issues)
