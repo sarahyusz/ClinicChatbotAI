@@ -2,223 +2,515 @@
 <html lang="ms">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Vista Medical Group — Chatbot AI Klinik</title>
   <style>
     :root {
-      --bg: #f4f7f9;
+      --bg: #ecf9f8;
+      --bg-accent: #d8f3f1;
       --card: #ffffff;
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --text: #1e293b;
+      --primary: #0d9488;
+      --primary-light: #14b8a6;
+      --primary-dark: #0f766e;
+      --primary-soft: #ccfbf1;
+      --text: #134e4a;
+      --body-text: #1e293b;
       --muted: #64748b;
-      --border: #e2e8f0;
-      --user-bg: #0f766e;
-      --bot-bg: #f1f5f9;
+      --border: #ccebe8;
+      --user-bg: linear-gradient(135deg, #0d9488, #14b8a6);
+      --bot-bg: #f0fdfa;
+      --bot-border: #d5f2ee;
       --ok-bg: #ecfdf5;
+      --ok-border: #6ee7b7;
       --ok-text: #065f46;
+      --shadow: 0 12px 32px rgba(13, 148, 136, 0.14);
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: linear-gradient(160deg, var(--bg) 0%, var(--bg-accent) 100%);
+      color: var(--body-text);
+    }
 
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 100vh;
       padding: 16px;
     }
 
     .chat-shell {
       width: 100%;
-      max-width: 720px;
-      height: 86vh;
+      max-width: 800px;
+      height: 88vh;
       max-height: 820px;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      border-radius: 20px;
+      box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
       overflow: hidden;
     }
 
+    /* Header */
     .header {
       padding: 16px 20px;
-      background: var(--primary);
-      color: #fff;
+      background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--primary-light) 100%);
+      color: #ffffff;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .brand-text {
+      min-width: 0;
     }
 
     .header h1 {
       margin: 0;
       font-size: 1.05rem;
-      font-weight: 600;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .header p {
+    .subtitle {
       margin: 2px 0 0;
-      font-size: 0.82rem;
-      opacity: 0.9;
+      font-size: 0.78rem;
+      opacity: 0.92;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #99f6e4;
+      display: inline-block;
+      box-shadow: 0 0 0 3px rgba(153, 246, 228, 0.25);
+      flex-shrink: 0;
     }
 
     .reset-btn {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.18);
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 8px;
-      padding: 6px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 10px;
+      padding: 8px 12px;
       font-size: 0.82rem;
+      font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, transform 0.1s ease;
+      flex-shrink: 0;
     }
 
     .reset-btn:hover {
-      background: rgba(255, 255, 255, 0.26);
+      background: rgba(255, 255, 255, 0.3);
     }
 
+    .reset-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Quick Prompts */
+    .quick-prompts {
+      display: flex;
+      gap: 8px;
+      padding: 10px 16px;
+      background: #f7fdfc;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex-shrink: 0;
+    }
+
+    .quick-prompts::-webkit-scrollbar {
+      display: none;
+    }
+
+    .chip {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .chip:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary-light);
+    }
+
+    /* Messages */
     .messages {
       flex: 1;
       overflow-y: auto;
-      padding: 20px;
+      padding: 18px 18px 12px;
       display: flex;
       flex-direction: column;
       gap: 12px;
+      scroll-behavior: smooth;
+      background: #ffffff;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 84%;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .msg-row.user {
+      align-self: flex-end;
+      align-items: flex-end;
+    }
+
+    .msg-row.bot {
+      align-self: flex-start;
+      align-items: flex-start;
     }
 
     .msg {
-      max-width: 82%;
-      padding: 12px 14px;
-      border-radius: 14px;
+      padding: 11px 15px;
+      border-radius: 16px;
       line-height: 1.5;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       white-space: pre-wrap;
       word-wrap: break-word;
+      overflow-wrap: anywhere;
     }
 
-    .msg.user {
-      align-self: flex-end;
+    .msg-row.user .msg {
       background: var(--user-bg);
       color: #fff;
       border-bottom-right-radius: 4px;
+      box-shadow: 0 3px 10px rgba(13, 148, 136, 0.2);
     }
 
-    .msg.bot {
-      align-self: flex-start;
+    .msg-row.bot .msg {
       background: var(--bot-bg);
-      color: var(--text);
+      color: var(--body-text);
+      border: 1px solid var(--bot-border);
       border-bottom-left-radius: 4px;
+    }
+
+    .meta-time {
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-top: 4px;
+      padding: 0 4px;
     }
 
     .badge {
       align-self: flex-start;
       background: var(--ok-bg);
       color: var(--ok-text);
-      border: 1px solid #a7f3d0;
-      border-radius: 8px;
-      padding: 6px 10px;
+      border: 1px solid var(--ok-border);
+      border-radius: 10px;
+      padding: 8px 12px;
       font-size: 0.82rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      animation: fadeIn 0.2s ease;
     }
 
+    /* Typing status */
     .status {
-      padding: 0 20px 8px;
-      font-size: 0.82rem;
-      color: var(--muted);
-      min-height: 22px;
+      padding: 4px 18px 8px;
+      font-size: 0.8rem;
+      color: var(--primary-dark);
+      min-height: 24px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .typing-dots {
+      display: inline-flex;
+      gap: 4px;
+    }
+
+    .typing-dots span {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      animation: bounce 1.2s infinite ease-in-out;
+    }
+
+    .typing-dots span:nth-child(2) { animation-delay: 0.15s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+    /* Composer */
+    .composer-wrap {
+      border-top: 1px solid var(--border);
+      background: #f7fdfc;
+      padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+      flex-shrink: 0;
     }
 
     .composer {
       display: flex;
+      align-items: flex-end;
       gap: 10px;
-      padding: 14px 16px;
-      border-top: 1px solid var(--border);
-      background: #fff;
     }
 
     .composer textarea {
       flex: 1;
       resize: none;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
       font-family: inherit;
-      font-size: 0.95rem;
+      font-size: 16px; /* Prevents iOS Safari auto-zoom */
+      line-height: 1.4;
+      min-height: 44px;
       max-height: 120px;
       outline: none;
+      background: #ffffff;
+      color: var(--body-text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .composer textarea:focus {
-      border-color: var(--primary);
+      border-color: var(--primary-light);
+      box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.18);
     }
 
-    .composer button {
-      background: var(--primary);
+    .composer textarea:disabled {
+      background: #f1f5f9;
+      color: var(--muted);
+    }
+
+    .send-btn {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
       color: #fff;
       border: none;
-      border-radius: 10px;
+      border-radius: 14px;
+      height: 44px;
       padding: 0 18px;
+      font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: filter 0.15s ease, transform 0.1s ease;
+      flex-shrink: 0;
     }
 
-    .composer button:hover:not(:disabled) {
-      background: var(--primary-dark);
+    .send-btn:hover:not(:disabled) {
+      filter: brightness(0.95);
     }
 
-    .composer button:disabled {
-      opacity: 0.6;
+    .send-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .send-btn:disabled {
+      opacity: 0.55;
       cursor: not-allowed;
+    }
+
+    .disclaimer {
+      margin: 8px 2px 0;
+      font-size: 0.72rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.5; }
+      40% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 600px) {
+      body {
+        padding: 0;
+        align-items: stretch;
+      }
+
+      .chat-shell {
+        height: 100vh;
+        height: 100dvh;
+        max-height: none;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+
+      .header {
+        padding: 12px 14px;
+      }
+
+      .avatar {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+      }
+
+      .header h1 {
+        font-size: 0.96rem;
+      }
+
+      .subtitle {
+        font-size: 0.72rem;
+      }
+
+      .reset-btn {
+        padding: 7px 10px;
+        font-size: 0.78rem;
+      }
+
+      .messages {
+        padding: 14px 12px 10px;
+      }
+
+      .msg-row {
+        max-width: 90%;
+      }
+
+      .msg {
+        font-size: 0.93rem;
+        padding: 10px 13px;
+      }
+
+      .send-btn {
+        padding: 0 14px;
+      }
     }
   </style>
 </head>
 <body>
   <div class="chat-shell">
     <div class="header">
-      <div>
-        <h1>Vista Medical Group — Pembantu AI</h1>
-        <p>FAQ Klinik &amp; Tempahan Temu Janji (Data rekaan sahaja)</p>
+      <div class="brand">
+        <div class="avatar" aria-hidden="true">🏥</div>
+        <div class="brand-text">
+          <h1>Vista Medical Group</h1>
+          <p class="subtitle">
+            <span class="status-dot"></span>
+            Pembantu AI Klinik • FAQ &amp; Temu Janji
+          </p>
+        </div>
       </div>
       <button class="reset-btn" type="button" onclick="resetChat()">Mula Semula</button>
     </div>
 
-    <div id="messages" class="messages"></div>
-    <div id="status" class="status"></div>
+    <div class="quick-prompts" aria-label="Soalan pantas">
+      <button class="chip" type="button" onclick="useQuickPrompt('Apakah waktu operasi klinik?')">Waktu operasi</button>
+      <button class="chip" type="button" onclick="useQuickPrompt('Di manakah lokasi cawangan klinik?')">Lokasi cawangan</button>
+      <button class="chip" type="button" onclick="useQuickPrompt('Apakah servis yang disediakan?')">Senarai servis</button>
+      <button class="chip" type="button" onclick="useQuickPrompt('Saya ingin menempah temu janji.')">Tempah temu janji</button>
+    </div>
 
-    <form class="composer" onsubmit="sendMessage(event)">
-      <textarea
-        id="input"
-        rows="1"
-        placeholder="Taip soalan FAQ atau maklumat temu janji..."
-        onkeydown="handleKeyDown(event)"
-        required
-      ></textarea>
-      <button id="sendBtn" type="submit">Hantar</button>
-    </form>
+    <div id="messages" class="messages"></div>
+    <div id="status" class="status" aria-live="polite"></div>
+
+    <div class="composer-wrap">
+      <form class="composer" onsubmit="sendMessage(event)">
+        <textarea
+          id="input"
+          rows="1"
+          placeholder="Taip soalan FAQ atau maklumat temu janji..."
+          onkeydown="handleKeyDown(event)"
+          oninput="autoResize(this)"
+          required
+        ></textarea>
+        <button id="sendBtn" class="send-btn" type="submit">Hantar</button>
+      </form>
+      <p class="disclaimer">Data rekaan sahaja • Bukan pengganti nasihat atau diagnosis perubatan.</p>
+    </div>
   </div>
 
   <script>
     const WELCOME_TEXT =
-      'Selamat Sejahtera! Saya pembantu AI anda. Anda boleh bertanya soalan berdasarkan FAQ klinik atau menempah temu janji dengan memberikan maklumat yang berikut: Nama, Telefon, Cawangan, Servis, Tarikh Pilihan.';
+      'Selamat Sejahtera! Saya pembantu AI anda. Anda boleh bertanya soalan berdasarkan FAQ klinik atau menempah temu janji dengan memberikan maklumat yang berikut:\n• Nama\n• Telefon\n• Cawangan\n• Servis\n• Tarikh Pilihan';
 
     let history = [];
     let isSending = false;
+    let loadingTimer = null;
+    let loadingSeconds = 0;
 
     function init() {
       appendMessage('bot', WELCOME_TEXT);
     }
 
+    function getCurrentTime() {
+      return new Date().toLocaleTimeString('ms-MY', {
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
     function appendMessage(role, text) {
       const container = document.getElementById('messages');
-      const div = document.createElement('div');
-      div.className = 'msg ' + role;
-      div.textContent = text;
-      container.appendChild(div);
+
+      const row = document.createElement('div');
+      row.className = 'msg-row ' + role;
+
+      const bubble = document.createElement('div');
+      bubble.className = 'msg';
+      bubble.textContent = text;
+
+      const time = document.createElement('div');
+      time.className = 'meta-time';
+      time.textContent = getCurrentTime();
+
+      row.appendChild(bubble);
+      row.appendChild(time);
+      container.appendChild(row);
       container.scrollTop = container.scrollHeight;
     }
 
@@ -226,16 +518,47 @@
       const container = document.getElementById('messages');
       const div = document.createElement('div');
       div.className = 'badge';
-      div.textContent = 'Temu janji berjaya disimpan ke Google Sheet (tab Temu Janji).';
+      div.textContent = '✅ Temu janji berjaya disimpan ke Google Sheet (tab Temu Janji).';
       container.appendChild(div);
       container.scrollTop = container.scrollHeight;
     }
 
     function setLoading(loading) {
       isSending = loading;
-      document.getElementById('sendBtn').disabled = loading;
-      document.getElementById('input').disabled = loading;
-      document.getElementById('status').textContent = loading ? 'Sedang menjana jawapan...' : '';
+      const btn = document.getElementById('sendBtn');
+      const input = document.getElementById('input');
+      const status = document.getElementById('status');
+
+      btn.disabled = loading;
+      input.disabled = loading;
+
+      if (loadingTimer) {
+        clearInterval(loadingTimer);
+        loadingTimer = null;
+      }
+
+      if (loading) {
+        loadingSeconds = 0;
+        renderLoadingStatus(status);
+        loadingTimer = setInterval(function() {
+          loadingSeconds++;
+          renderLoadingStatus(status);
+        }, 1000);
+      } else {
+        status.innerHTML = '';
+      }
+    }
+
+    function renderLoadingStatus(el) {
+      const timeLabel = loadingSeconds > 0 ? ' (' + loadingSeconds + 's)' : '';
+      el.innerHTML =
+        '<span class="typing-dots"><span></span><span></span><span></span></span>' +
+        '<span>Sedang menjana jawapan' + timeLabel + '...</span>';
+    }
+
+    function autoResize(el) {
+      el.style.height = 'auto';
+      el.style.height = Math.min(el.scrollHeight, 120) + 'px';
     }
 
     function handleKeyDown(e) {
@@ -245,10 +568,28 @@
       }
     }
 
+    function useQuickPrompt(text) {
+      if (isSending) return;
+      const input = document.getElementById('input');
+      input.value = text;
+      autoResize(input);
+      sendMessage(new Event('submit'));
+    }
+
     function resetChat() {
+      if (loadingTimer) {
+        clearInterval(loadingTimer);
+        loadingTimer = null;
+      }
+      isSending = false;
       history = [];
       document.getElementById('messages').innerHTML = '';
-      document.getElementById('status').textContent = '';
+      document.getElementById('status').innerHTML = '';
+      document.getElementById('sendBtn').disabled = false;
+      const input = document.getElementById('input');
+      input.disabled = false;
+      input.value = '';
+      input.style.height = 'auto';
       init();
     }
 
@@ -261,6 +602,7 @@
       if (!text) return;
 
       input.value = '';
+      input.style.height = 'auto';
       appendMessage('user', text);
 
       const historyToSend = history.slice(-10);
